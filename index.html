@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Calculator with History & Backspace</title>
+  <style>
+    body {
+      font-family: Arial;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 30px;
+      background: #0c0c0c;
+    }
+    .calculator {
+      background: #f9f9f9;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      width: 350px;
+    }
+    #display {
+      width: 92%;
+      height: 50px;
+      font-size: 24px;
+      text-align: right;
+      margin-bottom: 10px;
+      padding: 10px;
+      border: 3px solid #050505;
+      border-radius: 10px;
+      color:#040000
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    button {
+      padding: 15px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      background: #bae4fa ;
+      cursor: pointer;
+      color:#1506b6;
+      border-radius: 80px;
+       border:1px solid blue;
+    }
+    button:hover {
+      background:#358dbc ;
+    }
+    .equal { background: #149669; color: white; 
+      grid-row: span 2;border:none }
+      .equal:hover{
+        background-color: rgb(201, 250, 128);
+        color:#050505
+      }
+    .clear { background: #cd4040; color: white;border:none }
+    .clear:hover{
+        color:#050505;
+        background-color: #d27d22;
+    }
+    .backspace { background: #ee543d; color: white;border:none }
+    .backspace:hover{
+        background-color: #d5bd09;
+    }
+    .history {
+      margin-top: 20px;
+      background: grey;
+      padding: 10px;
+      border-radius: 10px;
+      max-height: 150px;
+      overflow-y: auto;
+      border:2px solid black;
+     
+    }
+    .history h3 {
+      margin-top: 0;
+    }
+    .history p {
+      margin: 4px 0;
+      font-size: 14px;
+      color: #f6f3f3;
+     
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <input type="text" id="display" disabled />
+    <div class="buttons">
+      <button onclick="press('7')">7</button>
+      <button onclick="press('8')">8</button>
+      <button onclick="press('9')">9</button>
+      <button onclick="press('/')">/</button>
+      <button onclick="press('4')">4</button>
+      <button onclick="press('5')">5</button>
+      <button onclick="press('6')">6</button>
+      <button onclick="press('*')">*</button>
+      <button onclick="press('1')">1</button>
+      <button onclick="press('2')">2</button>
+      <button onclick="press('3')">3</button>
+      <button onclick="press('-')">-</button>
+      <button onclick="press('0')">0</button>
+      <button onclick="press('.')">.</button>
+      <button onclick="calculate()" class="equal">=</button>
+      <button onclick="press('+')">+</button>
+      <button onclick="clearDisplay()" class="clear">C</button>
+      <button onclick="backspace()" class="backspace">←</button>
+      <button onclick="press('%')">%</button>
+    </div>
+
+    <div class="history" id="history">
+      <h3>🧾</h3>
+      <div id="historyList"></div>
+    </div>
+  </div>
+
+  <script>
+    let display = document.getElementById("display");
+    let historyList = document.getElementById("historyList");
+    let history = [];
+
+    function press(value) {
+      display.value += value;
+    }
+
+    function calculate() {
+      try {
+        let result = eval(display.value);
+        let record = display.value + " = " + result;
+        display.value = result;
+        addToHistory(record);
+      } catch {
+        display.value = "Error";
+      }
+    }
+
+    function clearDisplay() {
+      display.value = "";
+    }
+
+    function backspace() {
+      display.value = display.value.slice(0, -1);
+    }
+
+    function addToHistory(entry) {
+      history.unshift(entry); 
+      if (history.length > 3) history.pop(); 
+      updateHistoryUI();
+    }
+
+    function updateHistoryUI() {
+      historyList.innerHTML = "";
+      history.forEach(item => {
+        const p = document.createElement("p");
+        p.textContent = item;
+        historyList.appendChild(p);
+      });
+    }
+  </script>
+</body>
+</html>
